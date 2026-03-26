@@ -1,7 +1,22 @@
-__pycache__/
-*.pyc
-.venv/
-venv/
+# API Keys & Sensitive Config
+config/token_config.json
 .env
-.DS_Store
+.secret*
 config.py
+
+# Python JUNK
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# System JUNK
+.DS_Store
+.idea/
+.vscode/
+
+# App Data (Back up individually if needed)
+# articles/  <-- Keep it to backup your work
+# images/    <-- Optional: backup your generated images

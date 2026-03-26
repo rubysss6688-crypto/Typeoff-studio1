@@ -1,0 +1,120 @@
+
+========================================================
+  🎙️  Typeoff 内容工厂 v3
+========================================================
+  图片供应商: relay
+  平台数量:   8 个 + 自定义
+  访问地址:   http://127.0.0.1:5000
+========================================================
+
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5005
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [26/Mar/2026 00:44:57] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:15] "GET /static/js/article-sync.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:54] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:54] "GET /static/css/style.css?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:54] "GET /static/js/article-sync.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:54] "GET /static/js/app.js?v=5 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:54] "GET /api/topics HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:54] "GET /api/platforms HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:54] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:56] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 00:45:58] "GET /api/config HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:45:58] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:46:52] "POST /api/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:48:17] "POST /api/image/prompts HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:48:43] "[35m[1mPOST /api/image/generate HTTP/1.1[0m" 500 -
+127.0.0.1 - - [26/Mar/2026 00:48:49] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:53:23] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:54:17] "GET /api/config HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:54:17] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:57:17] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:57:22] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:57:28] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:57:28] "POST /api/article/update HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:57:28] "GET /images/20260326_005726_inline_9e347d.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:57:28] "GET /images/20260326_005715_inline_716fec.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:57:28] "GET /images/20260326_005720_cover_c17219.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:57:28] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:58:44] "GET /images/20260326_005720_cover_c17219.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:59:02] "GET /images/20260326_005720_cover_c17219.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:59:02] "GET /images/20260326_005726_inline_9e347d.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 00:59:02] "GET /images/20260326_005715_inline_716fec.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:02:58] "GET /api/config HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:02:58] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:06:10] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:06:10] "[36mGET /static/css/style.css?v=4 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [26/Mar/2026 01:06:10] "GET /static/js/app.js?v=5 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:06:10] "[36mGET /static/js/article-sync.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [26/Mar/2026 01:06:10] "GET /api/topics HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:06:10] "GET /api/platforms HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:06:10] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:06:18] "POST /api/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:06:21] "GET /api/config HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:07:48] "POST /api/image/prompts HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:08:12] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:08:14] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:08:15] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:08:50] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:08:58] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:09:11] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:09:26] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:09:47] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:09:54] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:09:58] "POST /api/image/generate HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:23:37] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:25:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:25:09] "[36mGET /static/js/article-sync.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [26/Mar/2026 01:25:09] "[36mGET /static/css/style.css?v=4 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [26/Mar/2026 01:25:09] "[36mGET /static/js/app.js?v=5 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [26/Mar/2026 01:25:09] "GET /api/topics HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:25:09] "GET /api/platforms HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:25:09] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:25:38] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:27:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:27:56] "GET /static/css/style.css?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:27:56] "GET /static/js/app.js?v=5 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:27:56] "GET /static/js/article-sync.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:27:56] "GET /api/platforms HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:27:56] "GET /api/topics HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:27:56] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:27:57] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:28:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:28:05] "GET /static/css/style.css?v=4 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:28:05] "GET /static/js/article-sync.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:28:05] "GET /static/js/app.js?v=5 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:28:05] "GET /api/topics HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:28:05] "GET /api/platforms HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:28:05] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:28:07] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:28:27] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:28:29] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:28:29] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:28:29] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:29:53] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:29:54] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:29:55] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:31:25] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:34:15] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:34:16] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:35:11] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:35:11] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:35:13] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:35:14] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:35:18] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:35:19] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:36:04] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:36:10] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:36:11] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:36:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:36:15] "[36mGET /static/js/article-sync.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [26/Mar/2026 01:36:15] "[36mGET /static/css/style.css?v=4 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [26/Mar/2026 01:36:15] "[36mGET /static/js/app.js?v=5 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [26/Mar/2026 01:36:15] "GET /api/topics HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:36:15] "GET /api/platforms HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:36:15] "GET /api/articles HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 01:36:30] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -
+127.0.0.1 - - [26/Mar/2026 01:36:32] "[33mPOST /xmlrpc.php HTTP/1.1[0m" 404 -

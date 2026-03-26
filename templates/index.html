@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Typeoff AI" />
+  <meta name="description" content="AI 智能驱动的 SEO 内容生成与多平台同步工具" />
+  <link rel="https://api.w.org/" href="/wp-json/" />
   <title>Typeoff 内容工厂</title>
-  <link rel="stylesheet" href="/static/css/style.css?v=3" />
+  <link rel="stylesheet" href="/static/css/style.css?v=4" />
 </head>
 <body>
 <div class="app">
@@ -19,38 +22,25 @@
       </svg>
       <span class="sidebar-brand-name">Typeoff 内容工厂</span>
     </div>
-
     <nav class="sidebar-nav">
       <a class="nav-item active" data-page="generate" href="#">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="2" y="2" width="12" height="12" rx="2"/>
-          <path d="M5 8h6M5 5h6M5 11h4" stroke-linecap="round"/>
-        </svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8h6M5 5h6M5 11h4" stroke-linecap="round"/></svg>
         <span>文章生成</span>
       </a>
       <a class="nav-item" data-page="library" href="#">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M2 3h12M2 8h12M2 13h8" stroke-linecap="round"/>
-        </svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h12M2 8h12M2 13h8" stroke-linecap="round"/></svg>
         <span>文章库</span>
         <span class="nav-badge" id="article-count">0</span>
       </a>
       <a class="nav-item" data-page="topics" href="#">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="8" cy="8" r="3"/>
-          <path d="M8 1v2M8 13v2M1 8h2M13 8h2" stroke-linecap="round"/>
-        </svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2" stroke-linecap="round"/></svg>
         <span>主题库</span>
       </a>
       <a class="nav-item" data-page="settings" href="#">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="8" cy="8" r="3"/>
-          <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke-linecap="round"/>
-        </svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke-linecap="round"/></svg>
         <span>设置</span>
       </a>
     </nav>
-
     <div class="sidebar-footer">
       <div class="status-dot"></div>
       <span>AI 服务在线</span>
@@ -59,11 +49,16 @@
 
   <!-- ══ MAIN ══ -->
   <div class="main">
-
-    <!-- Top bar -->
     <div class="topbar">
-      <span class="topbar-title" id="topbar-title">文章生成</span>
-      <span class="topbar-subtitle" id="topbar-subtitle">输入主题 → AI 生成 SEO 文章 + 配图 → 导出发布</span>
+      <div>
+        <span class="topbar-title" id="topbar-title">文章生成</span>
+        <span class="topbar-subtitle" id="topbar-subtitle">输入主题 → AI 生成 SEO 文章 + 配图 → 导出发布</span>
+      </div>
+      <div style="margin-left:auto; display:flex; align-items:center; gap:12px;">
+        <button id="github-sync-btn" class="btn btn-outline btn-sm" style="border-color:#334155; color:#94a3b8; font-size:11px; padding:4px 10px;">
+           ☁️ 云端备份 (GitHub)
+        </button>
+      </div>
     </div>
 
     <!-- ══ PAGE: 文章生成 ══ -->
@@ -72,7 +67,6 @@
       <!-- 左：控制面板 -->
       <div class="ctrl-panel">
 
-        <!-- 主题输入 -->
         <div class="ctrl-section">
           <div class="section-title">文章主题</div>
           <textarea id="topic-input" class="textarea" rows="3"
@@ -83,48 +77,32 @@
           </div>
         </div>
 
-        <!-- 字数 -->
         <div class="ctrl-section">
           <div class="section-title">生成字数</div>
           <div class="slider-row">
-            <input type="range" id="words-slider" class="slider" min="800" max="3000" step="100" value="1500" />
+            <input type="range" id="words-slider" class="slider" min="800" max="3000" step="100" value="1500"/>
             <span class="slider-val" id="words-val">1500 字</span>
           </div>
         </div>
 
-        <!-- 封面图提示词 -->
         <div class="ctrl-section">
-          <div class="section-title">封面图描述（可选）</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="section-title">封面图描述</div>
+            <label class="btn btn-outline btn-sm" style="padding:2px 8px; font-size:11px; margin-bottom:8px; cursor:pointer;">
+              <input type="file" id="ref-image-input" style="display:none;" accept="image/*" />
+              📸 上传参考图
+            </label>
+          </div>
           <textarea id="cover-prompt" class="textarea" rows="2"
-            placeholder="留空则自动生成，也可描述风格，如：办公室场景，蓝色科技风"></textarea>
-        </div>
-
-        <!-- 目标平台 -->
-        <div class="ctrl-section">
-          <div class="section-title">目标平台</div>
-          <div class="platform-grid" id="platform-grid">
-            <label class="platform-item selected" data-val="知乎">
-              <div class="platform-dot"></div>知乎
-            </label>
-            <label class="platform-item selected" data-val="CSDN">
-              <div class="platform-dot"></div>CSDN
-            </label>
-            <label class="platform-item selected" data-val="百家号">
-              <div class="platform-dot"></div>百家号
-            </label>
-            <label class="platform-item" data-val="搜狐号">
-              <div class="platform-dot"></div>搜狐号
-            </label>
-            <label class="platform-item" data-val="今日头条">
-              <div class="platform-dot"></div>今日头条
-            </label>
-            <label class="platform-item" data-val="公众号">
-              <div class="platform-dot"></div>公众号
-            </label>
+            placeholder="例如：办公室场景，蓝色科技风，简洁现代"></textarea>
+          <div id="ref-image-preview" style="display:none; margin-top:8px; position:relative;">
+            <img src="" style="width:100%; border-radius:4px; max-height:120px; object-fit:cover;" />
+            <button id="ref-image-remove" style="position:absolute; top:4px; right:4px; background:rgba(0,0,0,0.6); color:#fff; border:none; padding:2px 6px; border-radius:4px; cursor:pointer;">✕</button>
           </div>
         </div>
 
-        <!-- 生成按钮 -->
+        <!-- Removed Target platforms and moved to Wechatsync logic -->
+
         <div class="ctrl-section">
           <button class="btn btn-primary btn-full" id="gen-btn">
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="4,2 13,7.5 4,13"/></svg>
@@ -132,65 +110,45 @@
           </button>
         </div>
 
-        <!-- 生成进度 -->
         <div class="ctrl-section" id="progress-area" style="display:none;">
           <div class="section-title">生成进度</div>
           <div class="steps" id="steps-list">
-            <div class="step" data-step="1">
-              <div class="step-icon">1</div>
-              <span>生成 SEO 文章</span>
-            </div>
-            <div class="step" data-step="2">
-              <div class="step-icon">2</div>
-              <span>提取 SEO 元数据</span>
-            </div>
-            <div class="step" data-step="3">
-              <div class="step-icon">3</div>
-              <span>生成封面图</span>
-            </div>
-            <div class="step" data-step="4">
-              <div class="step-icon">4</div>
-              <span>生成文章插图</span>
-            </div>
-            <div class="step" data-step="5">
-              <div class="step-icon">5</div>
-              <span>整合保存</span>
-            </div>
+            <div class="step" data-step="1"><div class="step-icon">1</div><span>撰写精细化初稿</span></div>
+            <div class="step" data-step="2"><div class="step-icon">2</div><span>提取 SEO 结构</span></div>
+            <div class="step" data-step="3"><div class="step-icon">3</div><span>生成与剖析配图指令</span></div>
           </div>
-          <div class="text-muted text-small" id="progress-msg"></div>
+          <div class="text-muted text-small mt8" id="progress-msg"></div>
+          <div id="img-warnings" style="margin-top:8px;"></div>
         </div>
 
-      </div><!-- /ctrl-panel -->
+      </div>
 
       <!-- 右：结果区 -->
       <div class="result-panel">
 
-        <!-- 空状态 -->
         <div class="result-empty" id="result-empty">
           <div class="result-empty-icon">
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#4a5568" stroke-width="1.5">
-              <rect x="4" y="4" width="20" height="20" rx="3"/>
-              <path d="M9 10h10M9 14h10M9 18h6" stroke-linecap="round"/>
+              <rect x="4" y="4" width="20" height="20" rx="3"/><path d="M9 10h10M9 14h10M9 18h6" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="result-empty-text">等待生成</div>
           <div class="result-empty-sub">在左侧填写主题后点击「开始生成」</div>
         </div>
 
-        <!-- 结果内容 -->
         <div id="result-content" style="display:none;">
 
-          <!-- SEO 信息 -->
-          <div class="seo-bar" id="seo-bar">
+          <!-- SEO Bar -->
+          <div class="seo-bar">
             <div class="seo-field" style="flex:2;min-width:160px;">
               <div class="seo-field-label">SEO 标题</div>
               <div class="seo-field-value" id="seo-title">—</div>
             </div>
-            <div class="seo-field" style="flex:1;min-width:120px;">
+            <div class="seo-field" style="flex:1;min-width:80px;">
               <div class="seo-field-label">阅读时长</div>
               <div class="seo-field-value" id="seo-read">—</div>
             </div>
-            <div class="seo-field" style="flex:3;min-width:200px;">
+            <div class="seo-field" style="flex:3;min-width:180px;">
               <div class="seo-field-label">关键词</div>
               <div class="kw-list" id="seo-kws"></div>
             </div>
@@ -200,13 +158,22 @@
             </div>
           </div>
 
-          <!-- 封面图 -->
+          <!-- Cover image -->
           <div id="cover-area" style="display:none;" class="cover-container">
-            <img id="cover-img" src="" alt="封面图" class="cover-img" />
-            <span class="cover-label">封面图</span>
+            <img id="cover-img" src="" alt="封面图（16:9）" class="cover-img"/>
+            <span class="cover-label">封面图 16:9</span>
+            <button class="cover-dl-btn" id="cover-dl-btn" title="下载封面图">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10v2h10v-2M7 1v8M4.5 6.5L7 9l2.5-2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
           </div>
 
-          <!-- 文章内容 -->
+          <!-- Inline images -->
+          <div id="inline-images-area" style="display:none;">
+            <div class="section-title" style="padding:0 0 8px;">文章插图</div>
+            <div id="inline-images-row" style="display:flex;gap:12px;flex-wrap:wrap;"></div>
+          </div>
+
+          <!-- Article body -->
           <div class="article-area">
             <div class="article-toolbar">
               <span class="article-toolbar-title">文章内容</span>
@@ -215,62 +182,102 @@
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="8" height="8" rx="1"/><path d="M1.5 9.5V1.5h8" stroke-linecap="round"/></svg>
                   复制正文
                 </button>
-                <button class="btn btn-outline btn-sm" id="download-btn">
-                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9v2h9V9M6.5 1v7M4.5 6l2 2 2-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  下载 .md
-                </button>
-                <button class="btn btn-outline btn-sm" id="download-txt-btn">
-                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9v2h9V9M6.5 1v7M4.5 6l2 2 2-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  下载 .txt
-                </button>
+                <button class="btn btn-outline btn-sm" id="btn-copy-html">📋 复制 HTML</button>
+                <button class="btn btn-outline btn-sm" id="download-md-btn">⬇ .md</button>
+                <button class="btn btn-outline btn-sm" id="download-txt-btn">⬇ .txt</button>
               </div>
             </div>
             <div class="article-content" id="article-body"></div>
           </div>
 
-          <!-- 平台发布 -->
-          <div class="article-area">
-            <div class="article-toolbar">
-              <span class="article-toolbar-title">一键发布到平台</span>
-              <span class="text-muted text-small">点击直接发布（需提前在浏览器登录该平台）</span>
+          <!-- Image Prompts Inspector -->
+          <div id="image-prompts-area" class="article-area" style="display:none; margin-bottom:16px;">
+            <div class="article-toolbar" style="background:#1d4ed8; color:#fff; border-bottom:none;">
+              <span class="article-toolbar-title">✨ 专业图文生成 (Image Prompts Inspector)</span>
             </div>
-            <div style="padding:14px 16px;">
-              <div class="publish-grid" id="publish-grid"></div>
+            <div style="padding:14px 16px; background:#161b22;">
+              <div class="text-small text-muted mb8">AI 已根据正文提取出最佳纯英文生图提示词，您可以直接修改。<br>点击生成后，系统会自动应用 <code>config.py</code> 中的“无中文乱码、极简高级商业风”全量预设。</div>
+              <div style="display:flex; justify-content:space-between; align-items:center;" class="mt8">
+                <div class="seo-field-label" style="color:#60a5fa; margin:0;">🎨 封面图 (16:9 优先)</div>
+                <div id="relay-model-select-wrap" style="display:none; align-items:center; gap:8px;">
+                  <span class="text-small text-muted">切换模型:</span>
+                  <select id="relay-model-selector" class="input" style="padding:2px 6px; font-size:11px; width:auto; height:auto; background:#1e293b; border-color:#334155;"></select>
+                </div>
+              </div>
+              <textarea id="prompt-cover" class="input" rows="2" style="width:100%;resize:vertical;"></textarea>
+              
+              <div class="seo-field-label mt8" style="color:#60a5fa;">🖼️ 插图 1 (场景配图)</div>
+              <textarea id="prompt-inline1" class="input" rows="2" style="width:100%;resize:vertical;"></textarea>
+              
+              <div class="seo-field-label mt8" style="color:#60a5fa;">🖼️ 插图 2 (可选)</div>
+              <textarea id="prompt-inline2" class="input" rows="2" style="width:100%;resize:vertical;"></textarea>
+              
+              <div style="display:flex;align-items:center;gap:12px;margin-top:12px;">
+                <button class="btn btn-primary" id="btn-start-images" style="font-weight:600;">开始生成高清配图</button>
+                <div id="image-gen-status" class="text-small" style="color:#fcd34d;display:none;"></div>
+              </div>
             </div>
           </div>
 
-          <!-- 发布状态 -->
+          <!-- Publishing (Native Platforms) -->
           <div class="article-area">
-            <div class="article-toolbar">
-              <span class="article-toolbar-title">发布状态</span>
+            <div class="article-toolbar" style="background:#1e1b4b; border-color:#312e81;">
+              <span class="article-toolbar-title" style="color:#a5b4fc;">📢 原生分发控制台 (29+ 平台)</span>
             </div>
-            <div style="padding:0 4px;">
-              <table class="status-table" id="status-table">
-                <thead>
-                  <tr>
-                    <th>平台</th>
-                    <th>状态</th>
-                    <th>操作</th>
-                  </tr>
-                </thead>
-                <tbody id="status-tbody"></tbody>
-              </table>
+            <div style="padding:16px; background:#0f172a;">
+              <div class="text-small text-muted mb12">点击图标直接唤起插件发布流。若未安装，将自动回退到 WechatSync 首页。</div>
+              <div id="platform-matrix" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap:12px;">
+                <button class="plat-btn" data-plat="wechat" title="微信公众号">
+                   <img src="https://open.weixin.qq.com/zh_CN/htmledition/res/assets/res-design-download/icon64_appwx_logo.png" style="filter:grayscale(0.3)"/>
+                   <span>微信</span>
+                </button>
+                <button class="plat-btn" data-plat="zhihu" title="知乎">
+                   <img src="https://static.zhihu.com/heifetz/favicon.ico" style="border-radius:4px; filter:grayscale(0.3)"/>
+                   <span>知乎</span>
+                </button>
+                <button class="plat-btn" data-plat="toutiao" title="今日头条">
+                   <img src="https://www.toutiao.com/favicon.ico" style="border-radius:4px; filter:grayscale(0.3)"/>
+                   <span>头条</span>
+                </button>
+                <button class="plat-btn" data-plat="juejin" title="掘金">
+                   <img src="https://juejin.cn/favicon.ico" style="border-radius:4px; filter:grayscale(0.3)"/>
+                   <span>掘金</span>
+                </button>
+                <button class="plat-btn" data-plat="csdn" title="CSDN">
+                   <img src="https://g.csdnimg.cn/static/logo/favicon32.ico" style="filter:grayscale(0.3)"/>
+                   <span>CSDN</span>
+                </button>
+                <button class="plat-btn" data-plat="jianshu" title="简书">
+                   <img src="https://www.jianshu.com/favicon.ico" style="filter:grayscale(0.3)"/>
+                   <span>简书</span>
+                </button>
+                <button class="plat-btn" data-plat="baijiahao" title="百家号">
+                   <img src="https://bjh.baidu.com/favicon.ico" style="filter:grayscale(0.3)"/>
+                   <span>百家号</span>
+                </button>
+                <button class="plat-btn btn-custom-plat" data-plat="custom" title="添加自定义平台">
+                   <div style="width:32px; height:32px; border-radius:4px; background:#1e293b; display:flex; align-items:center; justify-content:center; color:#94a3b8; font-size:20px; border:1px dashed #334155;">+</div>
+                   <span>自定义</span>
+                </button>
+              </div>
+
+              <!-- Links Feedback -->
+              <div id="published-links-area" style="display:none; margin-top:16px; padding-top:12px; border-top:1px solid #1e293b;">
+                <div class="text-small text-muted mb8">🔗 已发布文章链接：</div>
+                <div id="links-container" style="display:flex; flex-direction:column; gap:6px;"></div>
+              </div>
             </div>
           </div>
 
-        </div><!-- /result-content -->
-      </div><!-- /result-panel -->
-
+        </div>
+      </div>
     </section>
 
     <!-- ══ PAGE: 文章库 ══ -->
     <section class="page" id="page-library">
       <div class="library-header">
         <span style="font-size:14px;font-weight:600;color:#e2e2e2;">已生成文章</span>
-        <button class="btn btn-secondary btn-sm" id="refresh-btn">
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 6.5A4.5 4.5 0 102.5 6.5" stroke-linecap="round"/><path d="M11 4v2.5H8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          刷新
-        </button>
+        <button class="btn btn-secondary btn-sm" id="refresh-btn">刷新</button>
       </div>
       <div class="library-body">
         <div class="article-grid" id="article-grid">
@@ -282,8 +289,15 @@
     <!-- ══ PAGE: 主题库 ══ -->
     <section class="page" id="page-topics">
       <div class="topics-header">
-        <span style="font-size:14px;font-weight:600;color:#e2e2e2;">Typeoff 专属 SEO 主题</span>
-        <div class="text-muted text-small mt8">点击任意主题，自动填入生成器</div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span style="font-size:14px;font-weight:600;color:#e2e2e2;">Typeoff 专属 SEO 主题</span>
+            <div class="text-muted text-small mt8">点击任意主题，自动填入生成器</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-refresh-topics" style="border:1px solid #3b82f6; color:#60a5fa;">
+            <i class="fas fa-magic"></i> ⚡ 刷新灵感
+          </button>
+        </div>
       </div>
       <div class="topics-body">
         <div class="topics-list" id="topics-list"></div>
@@ -295,70 +309,116 @@
       <div class="settings-body">
 
         <div class="settings-section">
-          <div class="settings-section-title">API 配置</div>
-          <div class="settings-row">
-            <div>
-              <div class="settings-row-name">DeepSeek API</div>
-              <div class="settings-row-desc">文章生成与 SEO 元数据</div>
+          <div class="settings-section-title">图片供应商</div>
+          <div id="img-provider-info" style="padding:14px 16px;">
+            <div class="settings-row">
+              <div>
+                <div class="settings-row-name">当前供应商</div>
+                <div class="settings-row-desc">修改 config.py 中的 IMAGE_PROVIDER 切换</div>
+              </div>
+              <span id="provider-badge" class="badge-connected">—</span>
             </div>
-            <span class="badge-connected">已连接</span>
-          </div>
-          <div class="settings-row">
-            <div>
-              <div class="settings-row-name">智谱 CogView API</div>
-              <div class="settings-row-desc">封面图与插图生成</div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-row-name">api.gpt.ge 中继 (DALL-E / Flux)</div>
+                <div class="settings-row-desc" id="relay-model-info">—</div>
+              </div>
+              <span id="relay-key-badge" class="badge-connected" style="background:#1c1917;color:#9ca3af;">检测中</span>
             </div>
-            <span class="badge-connected">已连接</span>
-          </div>
-        </div>
-
-        <div class="settings-section">
-          <div class="settings-section-title">平台接入状态</div>
-          <div class="settings-row">
-            <div>
-              <div class="settings-row-name">知乎 / CSDN / 百家号</div>
-              <div class="settings-row-desc">通过 Wechatsync 扩展手动同步</div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-row-name">智谱 CogView</div>
+                <div class="settings-row-desc" id="zhipu-model-info">—</div>
+              </div>
+              <span id="zhipu-key-badge" class="badge-connected" style="background:#1c1917;color:#9ca3af;">检测中</span>
             </div>
-            <span class="badge-connected" style="background:#1c1917;color:#9ca3af;">手动</span>
-          </div>
-          <div class="settings-row">
-            <div>
-              <div class="settings-row-name">自动接口发布</div>
-              <div class="settings-row-desc">Selenium 自动发布（规划中）</div>
+            <div class="settings-row">
+              <div>
+                <div class="settings-row-name">阿里 DashScope / 万象</div>
+                <div class="settings-row-desc" id="dashscope-model-info">—</div>
+              </div>
+              <span id="dashscope-key-badge" class="badge-connected" style="background:#1c1917;color:#9ca3af;">检测中</span>
             </div>
-            <span class="badge-connected" style="background:#1c1917;color:#6b7280;">待开发</span>
           </div>
         </div>
 
         <div class="settings-section">
-          <div class="settings-section-title">关于</div>
+          <div class="settings-section-title">API 状态</div>
           <div class="settings-row">
             <div>
-              <div class="settings-row-name">Typeoff 内容工厂 v2.0</div>
-              <div class="settings-row-desc">AI 驱动的多平台内容创作与发布工作台</div>
+              <div class="settings-row-name">DeepSeek API（文章生成）</div>
             </div>
+            <span id="deepseek-badge" class="badge-connected">检测中</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+        <!-- Playwright settings removed -->
+
+        <div class="settings-section">
+          <div class="settings-section-title">系统信息</div>
+          <div class="settings-row">
+            <div><div class="settings-row-name">版本</div></div>
+            <span class="settings-row-desc">Typeoff 内容工厂 v3</span>
+          </div>
+          <div class="settings-row">
+            <div>
+              <div class="settings-row-name">已生成文章 / 支持平台 / 预设主题</div>
+            </div>
+            <span id="system-stats" class="settings-row-desc">—</span>
           </div>
         </div>
 
       </div>
     </section>
 
-  </div><!-- /main -->
-</div><!-- /app -->
-
-<!-- 文章预览 Modal -->
-<div class="modal-overlay" id="modal-overlay">
-  <div class="modal">
-    <div class="modal-header">
-      <span class="modal-title" id="modal-title">文章预览</span>
-      <button class="modal-close" id="modal-close">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="modal-body article-content" id="modal-body"></div>
   </div>
 </div>
 
-<script src="/static/js/app.js"></script>
+<!-- 文章预览 Modal 升级版 v2 -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" style="max-width:900px; width:95%;">
+    <div class="modal-header">
+      <div id="modal-title-full" style="font-weight:600; font-size:15px; color:#e2e2e2;">文章预览</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary btn-sm" id="modal-edit-btn" title="修改内容">📝 编辑</button>
+        <button class="btn btn-primary btn-sm" id="modal-load-btn" title="载入主生成器继续加工">📥 载入编辑器</button>
+        <button class="modal-close" onclick="closeModal()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Modal Toolbar -->
+    <div id="modal-toolbar" style="padding:10px 16px; background:#1e1b4b; border-bottom:1px solid #312e81; display:flex; gap:12px; align-items:center;">
+        <button class="btn btn-outline btn-sm" id="modal-sync-btn" style="border-color:#3b82f6; color:#60a5fa;">
+            🚀 一键同步 (插件)
+        </button>
+        <button class="btn btn-outline btn-sm" id="modal-copy-html-btn">
+            📋 复制 HTML
+        </button>
+        <button class="btn btn-outline btn-sm" id="modal-zip-btn" title="打包下载这篇文章的所有配图">
+            📦 全部图片 (ZIP)
+        </button>
+        <span id="modal-edit-status" class="text-small" style="color:#10b981; margin-left:auto; display:none;">✅ 已保存</span>
+    </div>
+
+    <div class="modal-body article-content" id="modal-body" style="padding:24px; position:relative; min-height:400px; max-height:70vh; overflow-y:auto;">
+        <!-- Preview Mode -->
+        <div id="modal-preview-content"></div>
+        
+        <!-- Edit Mode (Hidden) -->
+        <textarea id="modal-edit-area" class="input" style="display:none; width:100%; height:450px; font-family:monospace; font-size:14px; line-height:1.6; background:#0f172a; border-color:#334155; color:#cbd5e1; padding:16px; resize:none;"></textarea>
+    </div>
+    
+    <div class="modal-footer" id="modal-footer" style="padding:12px 16px; display:none; border-top:1px solid #1e293b; background:#0f172a; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-secondary btn-sm" id="modal-cancel-edit-btn">取消</button>
+        <button class="btn btn-primary btn-sm" id="modal-save-btn">保存修改</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/article-sync.js"></script>
+<script src="/static/js/app.js?v=5"></script>
 </body>
 </html>
