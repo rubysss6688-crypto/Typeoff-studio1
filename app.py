@@ -361,9 +361,15 @@ def api_generate():
         try:
             ds, llm_model = _get_llm_client()
 
-            # Step 1 — Article
-            yield sse("progress", {"step": 1, "msg": f"AI 正在创作文章（{llm_model}）…"})
-            content = gen_article(ds, topic, words, model=llm_model)
+            # Step 1 — Article (Streaming [Phase 28])
+            yield sse("progress", {"step": 1, "msg": f"AI 正在实时创作文章（{llm_model}）…"})
+            
+            content = ""
+            # 注意：此处直接从脚本层获取生成器
+            from scripts.generate_article import generate_article as stream_gen
+            for chunk in stream_gen(topic, words):
+                content += chunk
+                yield sse("article_chunk", {"delta": chunk})
 
             # Step 2 — SEO
             yield sse("progress", {"step": 2, "msg": "生成 SEO 元数据…"})

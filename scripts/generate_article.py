@@ -23,8 +23,8 @@ def check_dependencies():
         print("✅ 安装完成，请重新运行脚本")
         sys.exit(0)
 
-def generate_article(topic: str, words: int = 1500) -> str:
-    """调用 DeepSeek AI 生成文章"""
+def generate_article(topic: str, words: int = 1500):
+    """Calling DeepSeek AI with Streaming. Yields text chunks."""
     from openai import OpenAI
 
     client = OpenAI(
@@ -32,7 +32,7 @@ def generate_article(topic: str, words: int = 1500) -> str:
         base_url="https://api.deepseek.com"
     )
 
-    print(f"\n🤖 AI 正在创作《{topic}》，预计 20-40 秒...")
+    print(f"\n🤖 AI 正在实时创作《{topic}》，公网链路已加固...")
 
     response = client.chat.completions.create(
         model="deepseek-chat",
@@ -55,10 +55,19 @@ def generate_article(topic: str, words: int = 1500) -> str:
                     f"4. 内容实用，有干货，适合新手阅读"
                 )
             }
-        ]
+        ],
+        stream=True  # [Phase 28] 开启流式
     )
 
-    return response.choices[0].message.content
+    full_content = ""
+    for chunk in response:
+        delta = chunk.choices[0].delta.content
+        if delta:
+            full_content += delta
+            yield delta  # 实时吐出字流
+
+    # 打印预览
+    print(f"\n✅ 内容生成完毕。总长度: {len(full_content)}")
 
 def save_article(topic: str, content: str) -> str:
     """保存文章到 articles 文件夹"""
@@ -103,7 +112,14 @@ def main():
 
     # 生成文章
     try:
-        content = generate_article(topic, words)
+        # [Phase 28] 因为函数变成了生成器，需要循环获取完整内容
+        chunks = []
+        for chunk in generate_article(topic, words):
+            chunks.append(chunk)
+            # 实时打印到终端
+            print(chunk, end="", flush=True)
+        
+        content = "".join(chunks)
 
         # 保存文章
         filepath = save_article(topic, content)

@@ -2,7 +2,7 @@
 config/token_config.json
 .env
 .secret*
-config.py
+# config.py  <-- 现在包含在备份中，因为您的仓库是私有的
 
 # Python JUNK
 __pycache__/

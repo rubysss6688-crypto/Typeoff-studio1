@@ -300,6 +300,7 @@ function onGenerate() {
 
 async function doGenerate(topic, words, coverPrompt) {
   state.generating = true;
+  state.lastContent = ''; // [Phase 28] 重置内容
   setBtnLoading(true);
   $('progress-area').style.display = 'block';
   $('img-warnings').innerHTML = '';
@@ -357,6 +358,12 @@ function handleSSE(ev, data) {
       if (n < s)  el.classList.add('done');
       if (n === s) el.classList.add('active');
     });
+  }
+  if (ev === 'article_chunk') {
+    state.lastContent = (state.lastContent || '') + data.delta;
+    $('article-body').innerHTML = md2html(state.lastContent);
+    // 自动显示预览区（如果还没显示）
+    $('result-content').style.display = 'block';
   }
   if (ev === 'done') {
     $a('#steps-list .step').forEach(el => { el.classList.remove('active'); el.classList.add('done'); });
